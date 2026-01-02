@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical History</title>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+<body style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs6Hj-gGrW83AAUTw_4qU6OqA6MS_GQPDKjQ&s');">
+<div class="container p-5">
+    <a href="{% url 'patients' %}" class="btn btn-warning">Home</a>
+<div class="card shadow">
+  <div class="card-body">
+
+      <h3>Medical History</h3>
+
+    Diagnose: {{ medical.diagnoses }}<br>
+Medications: {{ medical.medications}}<br>
+Allergies: {{ medical.allergies }}<br>
+Treatment_History: {{ medical.treatment_history }}
+  </div>
+</div>
+</div>
+</body>
+</html>

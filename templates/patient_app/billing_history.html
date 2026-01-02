@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% for billing in billing %}
+{{ billing.doctor_fees }}
+{{ billing.lab_fees }}
+{{ billing.medicine_fees }}
+{% endfor %}
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h3>Book Appointment</h3>
+
+<p>Doctor: {{ doctor.doctorname }}</p>
+<p>Specialization: {{ doctor.department }}</p>
+<p>Fee: ₹100</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="date" name="date" required>
+    <input type="time" name="time" required>
+    <button type="submit">Proceed to Payment</button>
+</form>
+</body>
+</html>

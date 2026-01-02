@@ -1,0 +1,110 @@
+{% extends 'patient_app/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="container shadow">
+    <h3>Patient Details</h3>
+    {% for patient in patientDetails %}
+Name:{{ patient.patient_name }}<br>
+Age: {{ patient.age }}<br>
+Date of Birth: {{ patient.date_of_birth }}<br>
+Place: {{ patient.place }}
+    <br><br>
+{% endfor %}
+
+</div>
+
+<br>
+
+<div class="container shadow">
+    <h3>Available Doctors</h3>
+    {% for doctor in doctors %}
+
+Doctor Name: {{ doctor.doctorname }}<br>
+Department:{{ doctor.department }}<br>
+Date:{{ doctor.date }}<br>
+Consulting time: {{ doctor.time }}<br>
+    <a href="{% url 'book_appointment'  %}" class="btn btn-success">Pay Appointment Fee</a>
+{% endfor %}
+    <br><br>
+</div>
+
+
+
+
+<div class="container shadow">
+    <h3>Bill Details</h3>
+{% for billing in billing %}
+<p>Doctor Fee:{{ billing.doctor_fees }}</p>
+<p>lab Fees:{{ billing.lab_fees }}</p>
+<p>Medicine Fees:{{ billing.medicine_fees }}</p>
+
+<a href="{% url 'billingdetails' billing.id %}" class="btn btn-success">Make Payment</a>
+{% endfor %}
+    <br><br>
+</div>
+
+<div class="container shadow pt-3">
+    <h3>Medical History</h3>
+{% for med in medicalHistory %}
+Diagnoses:{{ med.diagnoses }}<br>
+Medications:{{ med.medications }}<br>
+Allergies: {{ med.allergies }}<br>
+Treatment_history: {{ med.treatment_history }}
+{% endfor %}
+    <br><br>
+</div><br>
+
+<div class="card" style="padding-top:20px;">
+
+    <h2>Health Education Resources</h2>
+<h3>Educational Materials</h3>
+<p>
+   Understand your medical condition and treatment plan<br>
+    Learn how to take medicines correctly<br>
+    Reduce fear and misconceptions about diseases
+</p>
+<h3>Health Tips</h3>
+<p>
+    Eat a balanced diet with fruits and vegetables<br>
+    Drink adequate water daily<br>
+    Get 7–8 hours of sleep
+</p>
+<h3>Wellness</h3>
+<p>
+    Practice regular physical activity (walking, yoga)<br>
+    Manage stress through meditation and relaxation<br>
+    Maintain a healthy work–life balance
+</p>
+<h3>Disease Prevention</h3>
+<p>
+    Get regular health check-ups<br>
+    Wash hands frequently to prevent infections<br>
+    Maintain healthy lifestyle habits
+</p>
+    </div>
+<div style="padding-top:30px;">
+
+    <h2>Hospital Details and Facilities</h2>
+<br>
+{% for facility in facility %}
+{{ facility.hospital_name }}
+<br>
+{{ facility.location }}<br>
+{{ facility.contact_number }}<br>
+{{ facility.department }}<br>
+{{ facility.working_hours }}<br>
+{% endfor %}
+</div>
+
+
+
+
+
+
+
+
+
+
+{% endblock %}

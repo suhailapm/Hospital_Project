@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment Details</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+<body style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs6Hj-gGrW83AAUTw_4qU6OqA6MS_GQPDKjQ&s');">
+<h2 style="text-align:center;color:white;margin-top:5px;">Appointment Details</h2>
+<p style="color:white;margin-left:125px;"><a href="{% url 'patients' %}" class="btn btn-warning">Home</a></p>
+<div class="container shadow " style="margin-top:50px;">
+<table class="table">
+    <thead>
+    <tr>
+        <td>Patient Name</td>
+        <td>Department</td>
+        <td>Time</td>
+    </tr>
+    </thead>
+   <tbody>
+   {% for appointment in appointments %}
+   <tr>
+       <td>{{ appointment.patient }}</td>
+       <td>{{ appointment.doctor }}</td>
+       <td>{{ appointment.appointment_time }}</td>
+   </tr>
+   </tbody>
+    {% endfor %}
+</table>
+</div>
+</body>
+</html>
